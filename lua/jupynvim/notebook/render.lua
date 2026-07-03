@@ -425,8 +425,12 @@ local function render_cell(nb, cell, range, geom, win, cellno, selected, editing
   local sub_lead = repeat_char(" ", gut)
   if cell.cell_type == "code" then
     if #(cell.outputs or {}) > 0 then
-      for _, l in ipairs(build_image_virt_lines(cell, width, nb, sub_lead)) do
-        table.insert(lines_below, l)
+      local img_lines = build_image_virt_lines(cell, width, nb, sub_lead)
+      if #img_lines > 0 then
+        table.insert(lines_below, { { " ", "Normal" } })  -- pad between input box and image output
+        for _, l in ipairs(img_lines) do
+          table.insert(lines_below, l)
+        end
       end
     end
   end
