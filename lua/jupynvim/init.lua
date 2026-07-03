@@ -30,6 +30,11 @@ M.config = {
   -- Kitty Unicode placeholder rendering. Reported as #7 by medwatt.
   image_rows = 16,
   image_cols = 48,
+  -- Bypass the TERM_PROGRAM/TERM auto-detection in image.lua's supported().
+  -- Set true if your terminal implements the Kitty graphics protocol but
+  -- doesn't self-identify via those env vars (e.g. a custom terminal built
+  -- on libghostty). Set false to force-disable. nil (default) auto-detects.
+  image_force_supported = nil,
   -- Per-action keymap overrides. Each value is either a string (replace lhs)
   -- or `false` (disable). See lua/jupynvim/keymaps.lua for the full default
   -- list. nil/missing leaves the default in place.
@@ -2129,6 +2134,7 @@ function M.setup(opts)
   require("jupynvim.notebook.diag").setup()
   require("jupynvim.lsp").setup()
   Image.set_size({ rows = M.config.image_rows, cols = M.config.image_cols })
+  Image.set_force_supported(M.config.image_force_supported)
 
   -- Inside tmux, image_renderer = "kitty" (direct placement) places at the
   -- TTY's cursor coordinates and is never auto-cleaned, which surfaces as
