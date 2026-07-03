@@ -828,7 +828,15 @@ function M.clear_visible_placements()
   kitty_call_async("kitty_clear_visible", {})
 end
 
+-- Manual override for setup({ image_force_supported = true|false }). Lets
+-- users on Kitty-graphics-compatible terminals that don't self-identify via
+-- TERM_PROGRAM/TERM (e.g. libghostty-embedding terminals like rootshell)
+-- skip the heuristic below entirely.
+M._force_supported = nil
+function M.set_force_supported(v) M._force_supported = v end
+
 function M.supported()
+  if M._force_supported ~= nil then return M._force_supported end
   -- Require a TTY (interactive nvim) and Kitty-compat terminal.
   if not vim.env.TERM then return false end
   local term = (vim.env.TERM_PROGRAM or "") .. " " .. (vim.env.TERM or "")
